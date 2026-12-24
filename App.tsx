@@ -5,8 +5,9 @@ import { Overlay } from './components/Overlay';
 import { TableOfContents } from './components/TableOfContents';
 import { chapters, interactions } from './data';
 import { Interaction } from './types';
-import { ChevronLeft, ChevronRight, List, RotateCcw, ExternalLink, Github } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronLeft, ChevronRight, List, RotateCcw, ExternalLink } from 'lucide-react';
+import { Github } from './components/BrandIcons';
+import { motion, AnimatePresence, type Variants } from 'framer-motion';
 
 // Page wrapper for HTMLFlipBook
 // Must forward ref to allow the library to manipulate the DOM
@@ -214,7 +215,7 @@ const App: React.FC = () => {
   }, [handleInteract]); // handleNext is stable enough
 
   // Mobile Transition Variants
-  const mobilePageVariants = {
+  const mobilePageVariants: Variants = {
     enter: (direction: number) => ({
       x: direction > 0 ? '100%' : '-100%',
       opacity: 0,
